@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library Management System</title>
+<meta name="description" content="Manage books, members and loans. Written in C and compiled to WebAssembly.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <h1>Library Management System</h1>
+    <p id="summary">Loading the library…</p>
+  </div>
+  <div class="shelf" id="shelf" role="group" aria-label="Bookshelf. Choose a book to issue it."></div>
+</header>
+
+<main class="wrap">
+  <div class="bar">
+    <nav aria-label="Sections">
+      <button type="button" data-view="books">Books</button>
+      <button type="button" data-view="loans">Loans</button>
+      <button type="button" data-view="members">Members</button>
+    </nav>
+    <button type="button" class="primary" id="main-action" disabled>Add book</button>
+  </div>
+  <div class="filter" id="filter"></div>
+  <div class="table-wrap" id="content"></div>
+</main>
+
+<footer class="wrap">
+  <p>Your data is saved in this browser only. Download a copy to move it to another device or to the terminal version.</p>
+  <div class="actions">
+    <button type="button" id="download">Download data</button>
+    <button type="button" id="open">Open data file</button>
+    <button type="button" id="clear">Erase everything</button>
+    <input type="file" id="file" accept=".dat,.txt" hidden>
+  </div>
+</footer>
+
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <form id="form" novalidate>
+    <h2 id="dialog-title"></h2>
+    <div id="fields"></div>
+    <p class="error" id="form-error" role="alert"></p>
+    <div class="actions end">
+      <button type="button" id="cancel">Cancel</button>
+      <button type="submit" class="primary" id="submit"></button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<noscript>This app needs JavaScript turned on.</noscript>
+<script src="app.js" type="module"></script>
+</body>
+</html>

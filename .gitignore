@@ -1,0 +1,7 @@
+library
+library.exe
+test_library
+data/*
+!data/.gitkeep
+.vercel
+.DS_Store
