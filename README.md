@@ -1,5 +1,7 @@
 # Library Management System in C
 
+Live demo: https://c-library-system.vercel.app
+
 Manage books, members, loans and late fines. The same C code runs as:
 
 - a **terminal program** that saves to `data/library.dat`
